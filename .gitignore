@@ -1,0 +1,11 @@
+# dados coletados (ogol) e tratados: não são republicados; os notebooks já vão com as saídas salvas
+dados/
+# planilhas completas com nomes e links (decisão sobre publicar: ver diário 20/12)
+relatorios/*.xlsx
+relatorios/*.csv
+relatorios/*.html
+# ambiente e temporários
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/

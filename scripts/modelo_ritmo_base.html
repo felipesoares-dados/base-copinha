@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritmo da base · Contratados para o sub-20 e sub-17 do Cruzeiro</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17212e;--muted:#566578;--line:#e1e7ef;--grid:#e6ebf2;
+--n1:#a9c6ea;--n2:#4f8ed0;--n4:#143f78;--no:#d9822b;--shadow:0 2px 10px rgba(23,33,46,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#e8edf3;--muted:#9fb0c3;--line:#2b3644;--grid:#2a3441;
+--n1:#3b5f8c;--n2:#6aa8ee;--n4:#c4dcfa;--no:#f08a43;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topo{max-width:1280px;margin:0 auto;padding:28px 20px 8px}
+h1{margin:0 0 4px;font-size:26px}.sub-t{color:var(--muted);margin:0 0 16px}
+.painel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:14px}
+.painel h2{margin:0 0 6px;font-size:16px}.painel ul{margin:6px 0 0;padding-left:20px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.legenda span{display:inline-flex;align-items:center;gap:7px}.sw{display:inline-block;width:18px;height:12px;border-radius:3px}
+.controles{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 4px}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit}
+#cont{color:var(--muted);font-size:13px}
+#grade{max-width:1280px;margin:0 auto;padding:6px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px 12px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{margin:0;font-size:17px}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;background:#eceff4;color:#46566a}
+.meta{color:var(--muted);font-size:13px;margin:2px 0 6px}
+.tend{display:inline-block;font-weight:600;font-size:13px;padding:3px 11px;border-radius:12px;margin-bottom:6px}
+.t-up{background:#e3f4e8;color:#17653a}.t-down{background:#fbe1e1;color:#8c2323}.t-ok{background:#e8eef8;color:#2a4a7c}.t-na{background:#eceff4;color:#46566a}
+@media (prefers-color-scheme:dark){.tag{background:#262f3b;color:#b9c6d6}.t-up{background:#173a26;color:#9fdcb4}.t-down{background:#431b1b;color:#f0aaaa}.t-ok{background:#1f2c44;color:#a9c4f0}.t-na{background:#262f3b;color:#b9c6d6}}
+.saida{font-size:12px;color:var(--muted);margin:4px 0 0}
+svg.g{width:100%;height:auto;display:block}svg text{font-family:inherit;fill:var(--muted)}
+.vazio{padding:30px;color:var(--muted);text-align:center;grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="topo">
+<h1>Ritmo da base</h1>
+<p class="sub-t">48 contratados para o sub-20 e o sub-17 desde 29/04/2024 · cada jovem comparado com ele mesmo · dados do ogol.com.br até 02/12/2026</p>
+<div class="painel"><h2>Como ler</h2><ul>
+<li>Cada barra é um período de <b>91 dias</b> desde a chegada: a altura é o total de <b>minutos</b> jogados, dividida pelo nível em que ele jogou.</li>
+<li>A <b>tendência</b> compara os últimos 182 dias com os 182 anteriores (variação de 25% ou mais em minutos, ou mudança de nível). Quem tem menos de 12 meses de janela não tem os dois períodos.</li>
+<li>Nos últimos períodos entram o fim de temporada e o recesso, então parte da queda de minutos é calendário.</li></ul></div>
+<div class="painel"><div class="legenda">
+<span><i class="sw" style="background:var(--n1)"></i>Sub-17</span><span><i class="sw" style="background:var(--n2)"></i>Sub-20 e Copinha</span>
+<span><i class="sw" style="background:var(--no)"></i>Outro clube</span><span><i class="sw" style="background:var(--n4)"></i>Profissional do Cruzeiro</span></div></div>
+<div class="controles">
+<label>Degrau <select id="fv"></select></label><label>Tendência <select id="ft"></select></label>
+<label>Ordenar por <select id="fo"><option value="nome">Nome</option><option value="deg">Degrau mais alto</option><option value="min">Mais minutos</option></select></label>
+<span id="cont"></span></div>
+</div>
+<main id="grade"></main>
+<script>
+const D=__DADOS__;
+const DEG=["Só base","Relacionado no profissional","Estreou no profissional","Chegou a 500 minutos","Virou titular"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=d=>{const p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0].slice(2)};
+const tot=c=>c.p.reduce((a,q)=>a+q.m17+q.m20+q.mo+q.mp,0);
+function graf(c){
+ const W=380,H=130,ml=34,mr=6,mt=8,mb=22,iw=W-ml-mr,ih=H-mt-mb,n=c.p.length,cw=iw/n;
+ const mx=Math.max(300,...c.p.map(q=>q.m17+q.m20+q.mo+q.mp)),top=Math.ceil(mx/300)*300,y=v=>mt+ih*(1-v/top);
+ let s=`<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutos por período de ${esc(c.nome)}">`;
+ for(const t of [0,top/2,top]){s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${ml-4}" y="${y(t)+3}" font-size="10" text-anchor="end">${Math.round(t)}</text>`}
+ c.p.forEach((q,k)=>{let base=0;const x=ml+k*cw+cw*.12,w=cw*.76;
+  for(const [v,cl,nm] of [[q.m17,"var(--n1)","Sub-17"],[q.m20,"var(--n2)","Sub-20 e Copinha"],[q.mo,"var(--no)","Outro clube"],[q.mp,"var(--n4)","Profissional"]]){
+   if(v>0){const h=v/top*ih;s+=`<rect x="${x.toFixed(1)}" y="${(y(base+v)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1.5,h-1).toFixed(1)}" fill="${cl}" rx="2"><title>Período ${q.i} (desde ${fd(q.d)}): ${nm} ${v} min</title></rect>`;base+=v}}
+  s+=`<rect x="${(ml+k*cw).toFixed(1)}" y="${mt}" width="${cw.toFixed(1)}" height="${ih}" fill="transparent"><title>Período ${q.i} (desde ${fd(q.d)}): ${q.j} jogos, ${q.m17+q.m20+q.mo+q.mp} min</title></rect>`});
+ s+=`<text x="${ml}" y="${H-6}" font-size="10">${fd(c.ini)}</text><text x="${W-mr}" y="${H-6}" font-size="10" text-anchor="end">02/12/26</text></svg>`;return s}
+function carta(c){
+ const cl=c.simb==="▲"?"t-up":c.simb==="▼"?"t-down":c.simb==="●"?"t-ok":"t-na";
+ return `<article class="card"><header><h3>${esc(c.nome)}</h3><span class="tag">${esc(c.ver)}</span></header>
+ <div class="meta">${esc(c.pos)} · ${esc(c.cat)} · chegou em ${fd(c.ini)} · ${c.meses} meses · ${tot(c)} min</div>
+ <div class="tend ${cl}">${c.simb} ${esc(c.tend)}</div>${graf(c)}${c.saida?`<p class="saida">Saída: ${esc(c.saida)}</p>`:""}</article>`}
+$("#fv").innerHTML=`<option value="">Todos</option>`+DEG.filter(d=>D.some(c=>c.ver===d)).map(d=>`<option>${d}</option>`).join("");
+$("#ft").innerHTML=`<option value="">Todas</option>`+[...new Set(D.map(c=>c.tend.replace(/ \(.*\)/,"")))].map(d=>`<option>${esc(d)}</option>`).join("");
+function render(){
+ const fv=$("#fv").value,ft=$("#ft").value,fo=$("#fo").value;
+ let l=D.filter(c=>(!fv||c.ver===fv)&&(!ft||c.tend.replace(/ \(.*\)/,"")===ft));
+ l.sort((a,b)=>fo==="min"?tot(b)-tot(a):fo==="deg"?(DEG.indexOf(b.ver)-DEG.indexOf(a.ver))||a.nome.localeCompare(b.nome,"pt"):a.nome.localeCompare(b.nome,"pt"));
+ $("#grade").innerHTML=l.length?l.map(carta).join(""):`<div class="vazio">Nenhum jogador com esse filtro.</div>`;
+ $("#cont").textContent=l.length+" de "+D.length+" jogadores"}
+for(const id of ["#fv","#ft","#fo"])$(id).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

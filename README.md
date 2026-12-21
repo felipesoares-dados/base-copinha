@@ -1,0 +1,115 @@
+# Potencial da base: o que os garotos que chegaram longe já mostravam na Copinha
+
+Projeto de ciência de dados sobre **como identificar cedo os garotos da base que vão chegar longe**, usando a Copa São Paulo de Futebol Júnior (Copinha) como vitrine comum a todos os clubes.
+
+**Pergunta de mercado:** olhando só o que se via na Copinha (idade, minutos, time, fase, gols, seleção de base), dá para separar quem depois virou titular na elite? E quem da Copinha 2027 tem esse perfil?
+
+| Frente | Situação (20/12/2026) |
+|---|---|
+| **Copinha de todos os clubes** | **Pronto:** 2.293 jogos de 2015 a 2026 (todas as fases), 19.182 garotos, modelo validado no tempo |
+| **Base do Cruzeiro** (estudo de caso) | Pronto: contratados para a base x formados no clube; seleção de base |
+| **Pré-lista 2027** | **Pronta:** 3.840 garotos com nota e o "por quê" ([planilha](relatorios/copinha_pre_lista_2027.xlsx)); teste ao vivo na Copinha (2 a 25/01/2027) |
+
+> **Projeto irmão:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [`../Contratacoes_Cruzeiro`](../Contratacoes_Cruzeiro/README.md). Separados em 19/12/2026.
+
+**Critério de "chegou longe":** titular (15+ jogos numa temporada) num clube da Série A ou de um país forte da Europa. Japão, Ucrânia e mercados parecidos **não** contam como sucesso. A definição é ajustável e está no código.
+
+## Resultado principal: o modelo ampliado e a pré-lista 2027
+
+**Copinha ampliada** ([Passo_04](notebooks/Passo_04_copinha_modelo_ampliado.ipynb))
+- **Alvo:** chegar longe **em até 3 temporadas** depois da última Copinha (mesma janela para todas as edições, para as recentes não saírem prejudicadas).
+- **Validação no tempo:** treino nas Copinhas de 2017–2020 (6.729 garotos), teste em 2022–2023 (4.339 garotos, 4,4% chegaram longe).
+
+| Modelo (teste 2022–2023) | AUC | Chegaram longe entre os 10% mais indicados |
+|---|---|---|
+| Modelo burro (todos com a mesma chance) | 0,500 | 4,4% |
+| Só a força recente do clube na Copinha | 0,773 | 19,0% |
+| Logística com os sinais do Passo 01 | 0,806 | 25,1% |
+| **Logística com os sinais novos** | **0,819** | **24,9% (5,6x a média)** |
+| Árvores com reforço, sinais novos | 0,810 | 24,2% |
+
+- Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,013 de AUC** (intervalo de 95%: +0,001 a +0,026).
+- **Não é sorte:** 200 modelos treinados com o desfecho embaralhado não passaram de 0,70.
+- **Bem calibrado:** no grupo de maior nota o modelo previa 21,6% e chegaram 21,4%.
+- **O clube pesa muito:** de 1% (clube que não jogou as 2 Copinhas anteriores) a 17% (clube que costuma ir longe). Por isso a pré-lista tem uma aba só com garotos **de fora da Série A**.
+
+![Copinha: taxas por sinal](relatorios/imagens/copinha_ampliada_taxas.png)
+
+![Pré-lista 2027: fora da Série A](relatorios/imagens/copinha_pre_lista_garimpo.png)
+
+## Resultados anteriores
+
+**Copinha, primeira versão: fases finais de 2018 a 2023** ([Passo_01](notebooks/Passo_01_copinha_quem_chega_longe.ipynb))
+- 4.439 garotos das fases finais de 2018 a 2023; 13% viraram titular (15+ jogos numa temporada) na Série A ou na Europa forte.
+- Só com o que se via no torneio (idade, minutos, time, fase), o modelo separa quem chega longe com AUC **0,78** (modelo burro 0,50).
+- **Validação no tempo:** treinado em 2018–2020, prevê 2022–2023 com AUC 0,77; os 10% mais indicados chegaram longe 4 vezes mais (41,5% x 10,4%).
+- **Vazamento achado e retirado:** a altura vem do perfil atual e está vazia em 45% de quem não chegou x 6% de quem chegou; usar o vazio "melhorava" o AUC para 0,83 com informação do futuro.
+
+**Base do Cruzeiro: os contratados avançam?** ([Passo_02](notebooks/Passo_02_base_do_cruzeiro_contratados_x_formados.ipynb))
+- Grupo A, contratados para a base na gestão Pedrinho (49): 32 chegaram para o sub-17 e nenhum estreou; dos 17 que chegaram para o sub-20, 2 estrearam.
+- Grupo B, já estavam no clube com 10+ jogos no sub-20 (83): 4 viraram titular, 9 estrearam e 11 foram relacionados.
+- Os grupos não são iguais (idade, categoria, tempo de exposição: mediana de 19 meses x 31), por isso a comparação é separada por categoria.
+
+**Seleção de base é sinal de sucesso?** ([Passo_03](notebooks/Passo_03_selecao_de_base.ipynb))
+- Dos garotos que saíram da base do Cruzeiro até 2023 e **jogaram por seleção de base**, **38%** (5 de 13) estão hoje na Série A ou numa liga forte da Europa com 5+ jogos, contra **7%** (21 de 286) dos que não foram à seleção (teste exato de Fisher, p = 0,003).
+- Na geração 2024–2026 o padrão se repete: 16% contra 3% (p = 0,036).
+
+![Seleção de base x onde está hoje](relatorios/imagens/base_selecao_de_base.png)
+
+## Próximos passos
+
+1. Conferir a regra de idade de 2027 no regulamento da FPF (nos dados, toda edição aceitou nascidos a partir de ano − 21: para 2027, 2006).
+2. Durante a Copinha 2027: atualizar a pré-lista com os garotos realmente inscritos.
+3. Nas temporadas 2027–2029: medir quantos da pré-lista chegaram longe (o teste de verdade).
+
+## Estrutura
+
+```
+├── README.md                 <- este arquivo (visão de portfólio)
+├── requirements.txt
+├── dados/                    <- fora do repositório público
+│   ├── brutos/
+│   │   ├── copinha/          <- jogos, escalações e perfis da Copinha (ogol; caches .jsonl retomáveis)
+│   │   ├── historico/        <- base do Cruzeiro 2018–2023 (elenco, transferências, perfis, carreira)
+│   │   ├── ogol_jogos_base/  <- jogo a jogo dos garotos da base 2024–2026
+│   │   └── selecoes/         <- jogos por seleção (página "equipes" do ogol)
+│   ├── manuais/              <- grupos da base, contratados para a base, sucessos conferidos
+│   └── tratados/             <- tabelas prontas para os notebooks (copinha_jogadores.csv...)
+├── notebooks/
+│   ├── Passo_01 ... Passo_04 <- análises numeradas (gerados por scripts/construir_notebooks.py)
+│   └── src/                  <- config, auxiliares, graficos e copinha_modelo (variáveis, modelos, pré-lista)
+├── referencias/
+│   └── diario_do_projeto.md  <- decisões da base e da Copinha
+├── relatorios/               <- planilhas de resultado; imagens/ com as figuras do README
+└── scripts/                  <- coleta (ogol_*.py) e cálculo (copinha_onde_esta.py, calcular_base.py...)
+```
+
+| Notebook | O que mostra |
+|---|---|
+| Passo_01 | Copinha 2018–2023: nulos, vazamento da altura, modelo x modelo burro, validação no tempo |
+| Passo_02 | Base do Cruzeiro: contratados para o sub-17/sub-20 x formados no clube, escada até o profissional, com nomes |
+| Passo_03 | Seleção de base x onde os garotos estão hoje |
+| **Passo_04** | **Copinha ampliada 2015–2026: modelo validado no tempo, teste de sorte, calibração e pré-lista 2027** |
+
+`calcular_metricas.py`, `ogol_jogos.py` e `ogol_valor_mercado.py` são **cópias** dos scripts do projeto irmão, usadas só pelas funções que os scripts da base importam. O `ogol_selecoes.py` lê os contratados e os elencos do Artur no projeto irmão e copia o resultado para lá.
+A régua de "Série A" vem de `../Futebol_Preditivo/dados/tratados/jogos_serie_a.parquet`.
+
+## Como rodar
+
+```powershell
+pip install -r requirements.txt
+python -X utf8 scripts\construir_notebooks.py          # recria os notebooks
+python -X utf8 -E scripts\executar_notebooks.py        # executa e salva as saídas
+python -X utf8 scripts\ogol_copinha.py tudo            # coleta incremental (pode parar e retomar)
+python -X utf8 scripts\copinha_onde_esta.py            # (Passo 01, só fases finais) não rodar de novo sem filtrar as fases: ver diário 20/12
+python -X utf8 scripts\copinha_tabela_ampliada.py      # tabela ampliada: todas as fases 2015-2026, gols, assistências, placar no gol
+```
+
+## Fontes e limites
+
+- Coleta só do ogol (páginas públicas, respeitando o robots.txt, pausa de 3 s). A API-Football quase não tem a Copinha (2025: 304 jogadores).
+- Na base não existe estatística individual pública (passes, duelos). O modelo usa trajetória, idade, seleção, minutos, fase e time.
+- Garotos de 2024 a 2026 ainda são novos demais para o desfecho: entram como lista de observação, não como teste.
+- O modelo diz **onde olhar primeiro**, não quem é bom: mesmo entre os 10% mais indicados, 3 de cada 4 não chegam em 3 temporadas.
+
+Autor: Felipe (estudos de ciência de dados).
