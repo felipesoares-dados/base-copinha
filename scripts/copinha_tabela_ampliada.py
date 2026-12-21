@@ -263,11 +263,27 @@ def salvar(df, nome):
     print(f"  {nome}: {len(df):,} linhas, {arq.stat().st_size / 1e6:.1f} MB (conferido)".replace(",", "."))
 
 
+def unificar(j, perf):
+    """O ogol muda o apelido do link de jogo para jogo (/jogador/apelido-a/123, /jogador/apelido-b/123...),
+    mas o número no fim é fixo: é ele que identifica o jogador. Junta tudo num link só por número
+    (de preferência o que tem perfil baixado; senão o mais usado) e usa o nome do jogo mais recente."""
+    pid = j.link.str.extract(r"/(\d+)$")[0]
+    cont = j.assign(pid=pid, perfil=j.link.isin(list(perf))).groupby(["pid", "link"]).agg(perfil=("perfil", "first"), n=("jogo", "size"),
+                                                                                       ult=("data", "max"))
+    canon = cont.sort_values(["perfil", "n", "ult"], ascending=False).reset_index().drop_duplicates("pid").set_index("pid").link
+    nome = j.assign(pid=pid).sort_values("data").groupby("pid").nome.last()
+    antes = j.link.nunique()
+    j = j.assign(link=pid.map(canon), nome=pid.map(nome))
+    print(f"Links do ogol: {antes} -> {j.link.nunique()} jogadores (mesmo número de jogador com apelidos diferentes no link)")
+    return j
+
+
 def main():
     serie_a = serie_a_por_ano()
     j = ler_jogos()
-    p = participacoes(j, serie_a)
     perf = ler_perfis()
+    j = unificar(j, perf)
+    p = participacoes(j, serie_a)
     c = carreira(perf, p.link.unique(), serie_a)
     s = jogadores(p, perf, c)
 

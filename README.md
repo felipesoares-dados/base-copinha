@@ -4,11 +4,11 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 
 **Pergunta de mercado:** olhando só o que se via na Copinha (idade, minutos, time, fase, gols, seleção de base), dá para separar quem depois virou titular na elite? E quem da Copinha 2027 tem esse perfil?
 
-| Frente | Situação (20/12/2026) |
+| Frente | Situação (21/12/2026) |
 |---|---|
-| **Copinha de todos os clubes** | **Pronto:** 2.293 jogos de 2015 a 2026 (todas as fases), 19.182 garotos, modelo validado no tempo |
+| **Copinha de todos os clubes** | **Pronto:** 2.293 jogos de 2015 a 2026 (todas as fases), 17.310 garotos, modelo validado no tempo |
 | **Base do Cruzeiro** (estudo de caso) | Pronto: contratados para a base x formados no clube; seleção de base |
-| **Pré-lista 2027** | **Pronta:** 3.840 garotos com nota e o "por quê" ([planilha](relatorios/copinha_pre_lista_2027.xlsx)); teste ao vivo na Copinha (2 a 25/01/2027) |
+| **Pré-lista 2027** | **Pronta:** 3.575 garotos com nota e o "por quê" (planilha e painel de observação locais); teste ao vivo na Copinha (2 a 25/01/2027) |
 
 > **Projeto irmão:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [`../Contratacoes_Cruzeiro`](../Contratacoes_Cruzeiro/README.md). Separados em 19/12/2026.
 
@@ -18,20 +18,21 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 
 **Copinha ampliada** ([Passo_04](notebooks/Passo_04_copinha_modelo_ampliado.ipynb))
 - **Alvo:** chegar longe **em até 3 temporadas** depois da última Copinha (mesma janela para todas as edições, para as recentes não saírem prejudicadas).
-- **Validação no tempo:** treino nas Copinhas de 2017–2020 (6.729 garotos), teste em 2022–2023 (4.339 garotos, 4,4% chegaram longe).
+- **Validação no tempo:** treino nas Copinhas de 2017–2020 (6.095 garotos), teste em 2022–2023 (3.772 garotos, 4,3% chegaram longe).
+- **Um garoto = um número do ogol:** o ogol muda o apelido no link de jogo para jogo (o mesmo garoto aparecia com 2 ou 3 apelidos diferentes); a tabela junta tudo pelo número do jogador (corrigido em 21/12: eram 19.182 linhas para 17.310 garotos).
 
 | Modelo (teste 2022–2023) | AUC | Chegaram longe entre os 10% mais indicados |
 |---|---|---|
-| Modelo burro (todos com a mesma chance) | 0,500 | 4,4% |
-| Só a força recente do clube na Copinha | 0,773 | 19,0% |
-| Logística com os sinais do Passo 01 | 0,806 | 25,1% |
-| **Logística com os sinais novos** | **0,819** | **24,9% (5,6x a média)** |
-| Árvores com reforço, sinais novos | 0,810 | 24,2% |
+| Modelo burro (todos com a mesma chance) | 0,500 | 4,3% |
+| Só a força recente do clube na Copinha | 0,765 | 19,0% |
+| Logística com os sinais do Passo 01 | 0,797 | 23,5% |
+| **Logística com os sinais novos** | **0,811** | **23,3% (5,4x a média)** |
+| Árvores com reforço, sinais novos | 0,799 | 23,3% |
 
-- Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,013 de AUC** (intervalo de 95%: +0,001 a +0,026).
-- **Não é sorte:** 200 modelos treinados com o desfecho embaralhado não passaram de 0,70.
-- **Bem calibrado:** no grupo de maior nota o modelo previa 21,6% e chegaram 21,4%.
-- **O clube pesa muito:** de 1% (clube que não jogou as 2 Copinhas anteriores) a 17% (clube que costuma ir longe). Por isso a pré-lista tem uma aba só com garotos **de fora da Série A**.
+- Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,014 de AUC** (intervalo de 95%: −0,002 a +0,031; ganham em 95% das reamostragens). No topo da lista os dois acertam quase igual.
+- **Não é sorte:** 200 modelos treinados com o desfecho embaralhado não passaram de 0,75.
+- **Calibração boa:** no grupo de maior nota o modelo previa 24,1% e chegaram 21,2% (um pouco otimista no topo).
+- **O clube pesa muito:** de 1% (clube que não jogou as 2 Copinhas anteriores) a 18% (clube que costuma ir longe). Por isso a pré-lista tem uma aba só com garotos **de fora da Série A**.
 
 ![Copinha: taxas por sinal](relatorios/imagens/copinha_ampliada_taxas.png)
 
@@ -40,6 +41,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 ## Resultados anteriores
 
 **Copinha, primeira versão: fases finais de 2018 a 2023** ([Passo_01](notebooks/Passo_01_copinha_quem_chega_longe.ipynb))
+- *Versão antiga, mantida como registro:* ela ainda conta parte dos garotos duas vezes (o mesmo número do ogol com apelidos diferentes no link); o Passo 04 já corrige isso.
 - 4.439 garotos das fases finais de 2018 a 2023; 13% viraram titular (15+ jogos numa temporada) na Série A ou na Europa forte.
 - Só com o que se via no torneio (idade, minutos, time, fase), o modelo separa quem chega longe com AUC **0,78** (modelo burro 0,50).
 - **Validação no tempo:** treinado em 2018–2020, prevê 2022–2023 com AUC 0,77; os 10% mais indicados chegaram longe 4 vezes mais (41,5% x 10,4%).

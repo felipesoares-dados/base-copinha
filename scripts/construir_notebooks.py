@@ -673,11 +673,12 @@ print(f"maior AUC com desfecho embaralhado: {sorteio.max():.3f}")
     md("""
 **Leitura:**
 
-- O modelo com sinais novos chega a **AUC 0,819** no teste, contra 0,773 da melhor variável sozinha e 0,500 do modelo burro.
-- Entre os **10% mais indicados, 24,9% chegaram longe**: 5,6 vezes a média (4,4%).
-- **Os sinais novos ajudam pouco, mas de verdade:** +0,013 de AUC, intervalo de 95% acima de zero.
+- O modelo com sinais novos chega a **AUC 0,811** no teste, contra 0,765 da melhor variável sozinha e 0,500 do modelo burro.
+- Entre os **10% mais indicados, 23,3% chegaram longe**: 5,4 vezes a média (4,3%).
+- **Os sinais novos ajudam pouco:** +0,014 de AUC e ganham em 95% das reamostragens, mas o intervalo de 95% encosta no zero (−0,002 a +0,031).
+  Entre os 10% mais indicados, os dois conjuntos acertam quase igual (23,3% x 23,5%): o ganho está no meio da lista, não no topo.
 - **As árvores com reforço não ganham da logística.** Fica a logística: mais simples, explicável, e os pesos se leem direto.
-- **Não é sorte:** com o desfecho embaralhado, nenhum dos 200 modelos passou de 0,70.
+- **Não é sorte:** com o desfecho embaralhado, nenhum dos 200 modelos passou de 0,75 (o modelo de verdade fica em 0,81).
   (A nuvem cinza é larga porque um peso sorteado ainda "acerta" ou "erra" na direção dos sinais fortes.)
 
 Mesmo teste com o desfecho **"até hoje"** (sem janela fixa), para conferir que a conclusão não depende da escolha do alvo:
@@ -686,7 +687,7 @@ Mesmo teste com o desfecho **"até hoje"** (sem janela fixa), para conferir que 
 cm.comparar(d, alvo="chegou_longe")[0]
 """),
     md("""
-Mesma ordem: logística com sinais novos (0,802) acima dos sinais do Passo 01 (0,796), da variável sozinha (0,750) e do burro.
+Mesma ordem: logística com sinais novos (0,804) acima dos sinais do Passo 01 (0,795), da variável sozinha (0,747) e do burro.
 
 ## 9. Resultado
 
@@ -720,7 +721,7 @@ salvar_figura(fig, "copinha_ampliada_calibracao"); plt.show()
 cal.assign(previsto=lambda t: (100 * t.previsto).round(1), real=lambda t: (100 * t.real).round(1))
 """),
     md("""
-Bem calibrado: no grupo de maior nota o modelo previa 21,6% e chegaram 21,4%. Nos grupos baixos, tudo fica perto de 1-2%.
+Calibração boa: no grupo de maior nota o modelo previa 24,1% e chegaram 21,2% (um pouco otimista no topo). Nos grupos baixos, tudo fica perto de 1-2%.
 
 ### A pré-lista da Copinha 2027
 

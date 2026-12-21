@@ -2,9 +2,11 @@
 
 A tabela que liga código -> nome fica em relatorios/quem_e_quem.csv, que NÃO vai para o GitHub (.gitignore).
 O código é fixo: quem já tem código mantém; quem aparece pela primeira vez recebe o próximo número.
-Chave: o link do ogol quando existe; senão "nome:<nome>|<contexto>" (tabelas da base do Cruzeiro sem link).
+Chave: o link do ogol quando existe (o mesmo número de jogador no fim do link = o mesmo código); senão "nome:<nome>|<contexto>" (tabelas da base do Cruzeiro sem link).
 """
 from __future__ import annotations
+
+import re
 
 import pandas as pd
 
@@ -31,6 +33,16 @@ def codigos(nomes, links=None, contexto: str = "") -> pd.Series:
         chaves = "nome:" + nomes + "|" + contexto
     tab = _ler()
     conhecidas = dict(zip(tab.chave, tab.codigo))
+    # o número do ogol (fim do link) é o que identifica o jogador; o apelido no link muda de jogo para jogo
+    por_numero = {}
+    for chave, cod in sorted(zip(tab.chave, tab.codigo), key=lambda x: x[1]):
+        m = re.search(r"^/jogador/.*/(\d+)$", chave)
+        if m:
+            por_numero.setdefault(m[1], cod)
+    for chave in set(chaves):
+        m = re.search(r"^/jogador/.*/(\d+)$", chave)
+        if chave not in conhecidas and m and m[1] in por_numero:
+            conhecidas[chave] = por_numero[m[1]]
     proximo = int(tab.codigo.str[1:].astype(int).max()) + 1 if len(tab) else 1
     novas = []
     for chave, nome, link in sorted(set(zip(chaves, nomes, links)) - {(c, n, l) for c, n, l in zip(chaves, nomes, links) if c in conhecidas}):
