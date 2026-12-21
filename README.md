@@ -62,6 +62,8 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 2. Durante a Copinha 2027: atualizar a pré-lista com os garotos realmente inscritos.
 3. Nas temporadas 2027–2029: medir quantos da pré-lista chegaram longe (o teste de verdade).
 
+**Painel de observação (local):** `scripts/painel_observacao.py` gera uma página HTML que abre com dois cliques: filtros por setor, posição, ano de nascimento e "fora da Série A", busca por nome ou clube, cartões ordenados pela chance com o "por quê", ficha de cada Copinha do garoto e uma lista ★ que vira CSV. Tem nomes, por isso fica fora do repositório.
+
 ## Estrutura
 
 ```
@@ -103,6 +105,7 @@ python -X utf8 -E scripts\executar_notebooks.py        # executa e salva as saí
 python -X utf8 scripts\ogol_copinha.py tudo            # coleta incremental (pode parar e retomar)
 python -X utf8 scripts\copinha_onde_esta.py            # (Passo 01, só fases finais) não rodar de novo sem filtrar as fases: ver diário 20/12
 python -X utf8 scripts\copinha_tabela_ampliada.py      # tabela ampliada: todas as fases 2015-2026, gols, assistências, placar no gol
+python -X utf8 scripts\painel_observacao.py            # painel de observação 2027 (HTML local com nomes; não vai para o GitHub)
 ```
 
 ## Fontes e limites
