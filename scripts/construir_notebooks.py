@@ -307,13 +307,27 @@ Esta é a tabela que alimenta o segundo modelo. Hoje ela cobre **só 2024, 2025 
     py(r"""
 b = pd.read_csv(D / "brutos" / "ogol_jogos_base_todos.csv", parse_dates=["data"])
 b["ano"] = b.data.dt.year
+# siglas do ogol -> nome (conferido pelos times e pelas datas de cada sigla)
+COMPETICOES = {"S20": "Brasileiro Sub-20", "S17": "Brasileiro Sub-17", "CSP": "Copinha (Copa São Paulo, janeiro)",
+               "D1": "1ª divisão (Série A ou liga principal de outro país)", "D2": "2ª divisão de outro país (Portugal, Japão...)",
+               "SB": "Série B do Brasil"}
 top = b.competicao.value_counts().head(6).index
-t = b[b.competicao.isin(top)].groupby(["ano", "competicao"]).size().unstack(fill_value=0)
-ax = t.plot.bar(stacked=True, figsize=(8, 4), rot=0, colormap="tab20c")
-ax.set_ylabel("Linhas jogador-jogo"); ax.set_title("Jogos da base por ano e competição (linhas de jogador-jogo)")
+t = (b[b.competicao.isin(top)].groupby(["ano", "competicao"]).size().unstack(fill_value=0)
+     .reindex(columns=list(COMPETICOES)).rename(columns=COMPETICOES))
+ax = t.plot.bar(stacked=True, figsize=(10, 4.5), rot=0, colormap="tab20c", width=0.6)
+ax.set_ylabel("Participações em jogos\n(1 jogador em 1 jogo = 1)"); ax.set_xlabel("ano")
+ax.set_title("Jogos dos 129 garotos da base por ano e competição")
+ax.legend(title="Competição", bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False)
 plt.show()
 print(f"{b.jogador.nunique()} jogadores | {len(b)} linhas jogador-jogo | de {b.data.min():%d/%m/%Y} a {b.data.max():%d/%m/%Y}")
 print("Linhas com nota do ogol: sub-20 {:.0%}, sub-17 {:.0%}".format(b[b.competicao == "S20"].nota.notna().mean(), b[b.competicao == "S17"].nota.notna().mean()))
+"""),
+    md("""
+**Como ler:** cada barra soma as participações em jogos dos 129 garotos (grupos A e B) naquele ano. Um garoto num jogo conta 1;
+10 garotos no mesmo jogo contam 10. A maior parte é **Brasileiro Sub-20 e Sub-17**; a **Copinha** aparece no começo de cada ano.
+**1ª e 2ª divisão** são jogos no profissional: do Cruzeiro na Série A e de garotos emprestados ou vendidos (Santa Clara, Feirense...).
+A **Série B** é de garotos emprestados a times como Avaí, América Mineiro e Athletico. 2026 vai até 15/12.
+Só as 6 competições com mais jogos aparecem; as outras (estaduais, amistosos, torneios internacionais) somam 9% das linhas.
 """),
     md("""
 ## Até que ano dá para voltar com a base do Cruzeiro?
