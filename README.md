@@ -10,7 +10,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 | **Base do Cruzeiro** (estudo de caso) | Pronto: contratados para a base x formados no clube; seleção de base |
 | **Pré-lista 2027** | **Pronta:** 3.575 garotos com nota e o "por quê" (planilha e painel de observação locais); teste ao vivo na Copinha (2 a 25/01/2027) |
 
-> **Projeto irmão:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [contratacoes-cruzeiro](https://github.com/felipesoares-dados/contratacoes-cruzeiro).
+> **Projetos irmãos:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [contratacoes-cruzeiro](https://github.com/felipesoares-dados/contratacoes-cruzeiro). Os métodos testados em dados de evento (xA, modelo de jogo, ranking por posição) ficam em [statsbomb-analise](https://github.com/felipesoares-dados/statsbomb-analise).
 
 **Critério de "chegou longe":** titular (15+ jogos numa temporada) num clube da Série A ou de um país forte da Europa. Japão, Ucrânia e mercados parecidos **não** contam como sucesso. A definição é ajustável e está no código.
 
