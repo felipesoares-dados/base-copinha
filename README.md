@@ -10,7 +10,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 | **Base do Cruzeiro** (estudo de caso) | Pronto: contratados para a base x formados no clube; seleção de base |
 | **Pré-lista 2027** | **Pronta:** 3.575 garotos com nota e o "por quê" (planilha e painel de observação locais); teste ao vivo na Copinha (2 a 25/01/2027) |
 
-> **Projeto irmão:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [`../Contratacoes_Cruzeiro`](../Contratacoes_Cruzeiro/README.md). Separados em 19/12/2026.
+> **Projeto irmão:** o scouting por perfil do profissional (Artur Jorge, contratações, API-Football) fica em [contratacoes-cruzeiro](https://github.com/felipesoares-dados/contratacoes-cruzeiro).
 
 **Critério de "chegou longe":** titular (15+ jogos numa temporada) num clube da Série A ou de um país forte da Europa. Japão, Ucrânia e mercados parecidos **não** contam como sucesso. A definição é ajustável e está no código.
 
@@ -96,7 +96,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 | **Passo_04** | **Copinha ampliada 2015–2026: modelo validado no tempo, teste de sorte, calibração e pré-lista 2027** |
 
 `calcular_metricas.py`, `ogol_jogos.py` e `ogol_valor_mercado.py` são **cópias** dos scripts do projeto irmão, usadas só pelas funções que os scripts da base importam. O `ogol_selecoes.py` lê os contratados e os elencos do Artur no projeto irmão e copia o resultado para lá.
-A régua de "Série A" vem de `../Futebol_Preditivo/dados/tratados/jogos_serie_a.parquet`.
+A régua de "Série A" vem de `jogos_serie_a.parquet`, do meu projeto de previsão do Brasileirão (repositório privado).
 
 ## Como rodar
 
