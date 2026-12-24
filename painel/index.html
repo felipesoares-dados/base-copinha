@@ -10,7 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);background:#fff}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
-header{background:var(--ver);color:#fff;padding:22px 0 0}
+.volta{display:inline-block;color:inherit;font-size:16px;font-weight:600;padding:8px 12px 8px 0;margin-bottom:4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.volta:hover{text-decoration-thickness:2px}.volta:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+header{background:var(--ver);color:#fff;padding:12px 0 0}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 16px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav button{font:inherit;color:#d9ebe0;background:none;border:0;padding:12px 16px;cursor:pointer;white-space:nowrap;border-radius:6px 6px 0 0}
@@ -48,7 +49,7 @@ footer{border-top:1px solid var(--linha);padding:18px 0 34px;font-size:15px;colo
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Copinha: quem chega longe</h1><nav role="tablist" aria-label="Análises"></nav></div></header>
+<header><div class="w"><a class="volta" href="https://felipesoares-dados.github.io/"><span aria-hidden="true">← </span>Todos os estudos</a><h1>Copinha: quem chega longe</h1><nav role="tablist" aria-label="Análises"></nav></div></header>
 <main class="w" id="m"></main>
 <footer><div class="w">Estudo de Felipe Soares, gratuito e sem ligação com clubes. Dados do ogol, até dezembro de 2026. O painel mostra só totais: nenhum garoto é citado pelo nome. <a href="https://github.com/felipesoares-dados/base-copinha">Como o estudo foi feito</a></div></footer>
 <div id="dica" role="status"></div>
