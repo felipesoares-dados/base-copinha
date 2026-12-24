@@ -14,6 +14,20 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 
 **Critério de "chegou longe":** titular (15+ jogos numa temporada) num clube da Série A ou de um país forte da Europa. Japão, Ucrânia e mercados parecidos **não** contam como sucesso. A definição é ajustável e está no código.
 
+## Painel da Copinha
+
+**[Página do painel](painel/index.html)**, em linguagem simples e sem nome de garoto. Para usar, baixe o arquivo e abra no navegador.
+
+| Aba | O que dá para fazer |
+|---|---|
+| Quem chega longe | Ver nove fatores (fase, clube, minutos, gols, idade...) e montar um perfil de garoto |
+| Procurar um clube | Ver a campanha de 345 clubes de 2017 a 2026 e comparar dois |
+| Seleção de base | Comparar quem jogou e quem não jogou pela seleção, entre os garotos que passaram pela base do Cruzeiro |
+| Base do Cruzeiro | Comparar quem já estava no clube com os contratados para a base |
+
+- **Só totais:** o painel não cita nenhum garoto pelo nome.
+- **Correção de fase:** em 19 campanhas de 2017 e 2018 falta a escalação de um jogo no ogol, e a tabela do Passo 04 registra uma fase menor que a real (116 dos 9.867 garotos). O painel usa a fase certa, tirada dos títulos dos jogos. O Passo 04 e o modelo ainda usam o valor antigo; nas taxas por fase, a diferença é de décimos.
+
 ## Resultado principal: o modelo ampliado e a pré-lista 2027
 
 **Copinha ampliada** ([Passo_04](notebooks/Passo_04_copinha_modelo_ampliado.ipynb))

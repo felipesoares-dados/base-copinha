@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copinha: quem chega longe</title>
+<meta name="description" content="Quantos garotos da Copa São Paulo chegam longe, a campanha de cada clube de 2017 a 2026, a seleção de base e a base do Cruzeiro.">
+<style>
+:root{--ver:#0f5132;--v2:#1b7a43;--a:#1f5fbf;--b:#e8710a;--txt:#1b2430;--fraco:#5a6472;--linha:#dfe4ea;--claro:#f2f7f4;--vazio:#d3dae3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--ver);color:#fff;padding:22px 0 0}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{font:inherit;color:#d9ebe0;background:none;border:0;padding:12px 16px;cursor:pointer;white-space:nowrap;border-radius:6px 6px 0 0}
+nav button:hover{color:#fff;background:#1c6845}nav button[aria-selected=true]{background:#fff;color:var(--ver);font-weight:600}
+:focus-visible{outline:3px solid #f59b4b;outline-offset:2px}
+main.w{padding-top:28px;padding-bottom:40px;min-height:70vh}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px}.sub,.nota{color:var(--fraco)}.sub{max-width:72ch;margin-bottom:18px}.nota{font-size:15px;margin:10px 0 0;max-width:80ch}
+.veredito{font-size:20px;line-height:1.4;margin:0 0 12px;max-width:62ch}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start}.dois[data-perfil]{grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+.sec{margin-top:40px;padding-top:26px;border-top:1px solid var(--linha)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;align-items:center;font-size:15px;color:var(--fraco)}
+.bt{font:inherit;font-size:15px;color:var(--ver);background:#fff;border:1px solid #aeb8c5;border-radius:6px;padding:7px 12px;cursor:pointer}.bt:hover{background:var(--claro)}.bt[aria-pressed=true]{background:var(--ver);border-color:var(--ver);color:#fff}
+.bl{margin:0;padding:0;list-style:none}.bl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;padding:6px 0}
+.ba{display:flex;align-items:center;gap:10px;padding-right:150px;position:relative}.ba i{height:24px;border-radius:0 4px 4px 0;background:var(--v2);min-width:2px;flex:none}
+.ba b{font-size:20px;font-variant-numeric:tabular-nums}.ba small{font-size:14px;color:var(--fraco);white-space:nowrap}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:14px}
+.campo{position:relative;flex:1 1 230px;min-width:0}.campo label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.campo input,.campo select{width:100%;font:inherit;padding:10px 12px;border:1px solid #aeb8c5;border-radius:6px;background:#fff;color:var(--txt);height:47px}
+.op{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #aeb8c5;border-radius:6px;max-height:330px;overflow:auto;box-shadow:0 8px 24px #1b243026}
+.op li{padding:8px 10px;border-radius:4px;cursor:pointer;line-height:1.3}.op li span{display:block;font-size:14px;color:var(--fraco)}.op li[aria-selected=true]{background:#e1f0e7}.op .vazio{cursor:default;color:var(--fraco)}
+.pts{display:grid;grid-template-columns:repeat(var(--q,10),1fr);gap:5px;max-width:var(--lg,330px)}.pts i{aspect-ratio:1;border-radius:50%;background:var(--vazio)}.pts i.s{background:var(--v2)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:4px 0 12px}.leg span{display:flex;align-items:center;gap:7px}.leg i{width:13px;height:13px;border-radius:50%;flex:none}
+.mk{display:inline-block;width:13px;height:13px;flex:none;background:var(--a);border-radius:50%}.mk.b{background:var(--b);border-radius:1px;transform:rotate(45deg) scale(.86)}
+.quem{display:flex;flex-wrap:wrap;gap:4px 34px;margin:4px 0 8px}.quem h2{display:flex;align-items:center;gap:9px;margin:0}
+svg{display:block;max-width:100%}svg text{font-family:inherit;fill:var(--txt)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 6px;border-top:1px solid var(--linha);text-align:right}th:first-child{text-align:left;padding-left:0;font-weight:400}thead th{font-size:15px;color:var(--fraco);border-top:0;font-weight:600!important}
+.lista{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--linha)}.lista button{display:grid;grid-template-columns:28px 200px minmax(0,1fr);gap:10px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--linha);padding:9px 6px;cursor:pointer;align-items:center}.lista button:hover{background:var(--claro)}
+.lista .ba i{height:18px}.lista .ba b{font-size:17px}
+#dica{position:fixed;z-index:9;pointer-events:none;background:#1b2430;color:#fff;font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:270px;display:none}
+footer{border-top:1px solid var(--linha);padding:18px 0 34px;font-size:15px;color:var(--fraco)}footer a{color:var(--ver)}
+@media(max-width:820px){.dois,.dois[data-perfil]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{font-size:16px}.w{padding:0 16px}nav{margin:0 -16px;padding:0 16px}.bl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0}.ba{padding-right:130px}.lista button{grid-template-columns:24px minmax(0,1fr)}.lista .ba{grid-column:2}.quem h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Copinha: quem chega longe</h1><nav role="tablist" aria-label="Análises"></nav></div></header>
+<main class="w" id="m"></main>
+<footer><div class="w">Estudo de Felipe Soares, gratuito e sem ligação com clubes. Dados do ogol, até dezembro de 2026. O painel mostra só totais: nenhum garoto é citado pelo nome. <a href="https://github.com/felipesoares-dados/base-copinha">Como o estudo foi feito</a></div></footer>
+<div id="dica" role="status"></div>
+<script>
+const D=/*DADOS*/;
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sa=t=>String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nf=(v,c=0)=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const pl=(n,s,p)=>nf(n)+' '+(n===1?s:p),cem=(k,n)=>Math.round(100*k/n);
+
+const dica=$('#dica');
+document.addEventListener('pointermove',mostra);document.addEventListener('pointerdown',mostra);
+function mostra(e){const t=e.target.closest&&e.target.closest('[data-d]');if(!t){dica.style.display='none';return}
+ dica.innerHTML=t.dataset.d;dica.style.display='block';const r=dica.getBoundingClientRect();dica.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';dica.style.top=(e.clientY+r.height+24>innerHeight?e.clientY-r.height-12:e.clientY+16)+'px'}
+
+/* ---------- quem chega longe ---------- */
+const C=D.chance,FT=[
+ ['fase','Até onde o time foi','É a diferença mais clara. De cada 100 garotos que foram à final, 30 chegaram longe. Dos que caíram na primeira fase, só 1.','Conta a melhor campanha do garoto. Quem vai à final costuma ser de clube grande, então parte da diferença vem do clube.'],
+ ['clube','O clube','De cada 100 garotos de clube da Série A, 17 chegaram longe. Dos outros clubes, 2.','Vale a divisão do clube no ano da Copinha. Quem já está em um clube da Série A tem a porta mais perto.'],
+ ['min','Tempo em campo','Quem jogou mais chegou mais longe: 14 de cada 100 entre os que somaram cinco jogos inteiros ou mais.','Soma dos minutos em todas as Copinhas do garoto. Time que avança joga mais partidas, e isso também pesa aqui.'],
+ ['gol','Gols marcados','Dos que fizeram três gols ou mais, 25 de cada 100 chegaram longe.','Soma dos gols em todas as Copinhas do garoto. Goleiros não entram nesta conta.'],
+ ['ida','Idade','A idade muda pouco. Os mais novos chegaram um pouco mais.','Idade na última Copinha do garoto. Só 249 tinham até 16 anos.'],
+ ['pos','Posição','Atacantes e laterais chegaram mais. Goleiros, menos.','É a posição que consta hoje no ogol. O prazo é de três temporadas, e o estudo não mediu quem chegou depois disso.'],
+ ['edi','Número de Copinhas','Quem disputou mais de uma Copinha chegou longe com mais frequência: 8 ou 9 de cada 100, contra 4.','Só 339 garotos disputaram três ou mais.'],
+ ['pro','Já jogou no profissional','Quem já tinha seis jogos ou mais no profissional chegou um pouco mais: 8 de cada 100, contra 4.','Contam só os jogos de temporadas que terminaram antes da Copinha.'],
+ ['nas','Mês de nascimento','Há mais que o dobro de garotos nascidos de janeiro a março do que de outubro a dezembro. Mas a chance de chegar longe é parecida.','Compare o número de garotos ao lado de cada barra.']];
+let ef='fase';const pf={s:-1,f:-1,m:-1,i:-1,p:-1};
+const SEL=[['s','Clube',['De fora da Série A','Da Série A']],['f','Até onde o time foi',['Caiu na primeira fase','Segunda ou terceira fase','Oitavas ou quartas de final','Semifinal ou final']],['m','Tempo em campo, somado',['Menos de 1 jogo','De 1 a 3 jogos','3 jogos ou mais']],['i','Idade',['Até 17 anos','18 anos','19 anos','20 anos ou mais']],['p','Posição',['Goleiro','Zagueiro','Lateral','Meio-campo','Ataque']]];
+const barras=(l,mx)=>`<ul class="bl">${l.map(([n,t,k])=>`<li data-d="<b>${esc(n)}</b><br>${nf(k)} de ${nf(t)} garotos chegaram longe"><span>${esc(n)}</span><span class="ba"><i style="width:${100*(k/t)/mx}%"></i><b>${cem(k,t)}</b><small>de ${nf(t)} garotos</small></span></li>`).join('')}</ul>`;
+const DEF='Chegar longe é fazer 15 jogos ou mais em uma temporada por um clube da Série A ou de um país forte da Europa. O prazo é de três temporadas, contando o ano da última Copinha.';
+function chance(el){el.innerHTML=`<h2>De cada 100 garotos da Copinha, ${cem(C.k,C.n)} chegam longe</h2>
+ <p class="sub">${DEF} São ${nf(C.n)} garotos das Copinhas de 2017 a 2023.</p>
+ <h3>O que muda essa chance</h3><div class="chips" id="fc"></div><p class="veredito" id="fv"></p><p class="nota" style="margin:0 0 8px">Barras: de cada 100 garotos, quantos chegaram longe</p><div id="fb"></div><p class="nota" id="fn"></p>
+ <div class="sec"><h2>Monte um perfil</h2><p class="sub">Escolha as características e veja quantos garotos assim chegaram longe.</p><div class="filtros" id="ps"></div><div id="pr"></div></div>
+ <div class="sec"><h2>Dá para prever quem chega?</h2><p class="veredito">Em parte. Um cálculo que junta todos esses sinais separa bem os grupos, mas não acerta o garoto.</p>
+ <ul class="bl"><li><span>10% com mais chance no cálculo</span><span class="ba"><i style="width:${100*.233/.3}%"></i><b>23</b><small>de cada 100</small></span></li><li><span>Todos os garotos do teste</span><span class="ba"><i style="width:${100*.043/.3}%;background:#8a93a0"></i><b>4</b><small>de cada 100</small></span></li></ul>
+ <p class="nota">O cálculo aprendeu com as Copinhas de 2017 a 2020 e foi testado nas de 2022 e 2023. Mesmo entre os mais indicados, 3 em cada 4 não chegaram longe no prazo.</p></div>
+ <p class="nota" style="margin-top:28px">Os números mostram o que acompanha o sucesso, não o que causa. A Copinha não tem estatística pública de passes, dribles ou duelos.</p>`;
+ const des=()=>{const f=FT.find(x=>x[0]===ef);$('#fc').innerHTML=FT.map(x=>`<button class="bt" data-f="${x[0]}" aria-pressed="${x===f}">${x[1]}</button>`).join('');$$('#fc button').forEach(b=>b.onclick=()=>{ef=b.dataset.f;des()});
+  $('#fv').textContent=f[2];$('#fn').textContent=f[3];$('#fb').innerHTML=barras(C.fatores[ef],.3)};des();
+ $('#ps').innerHTML=SEL.map(([k,n,o])=>`<div class="campo" style="flex-basis:190px"><label for="s${k}">${n}</label><select id="s${k}"><option value="-1">Tanto faz</option>${o.map((t,i)=>`<option value="${i}"${pf[k]===i?' selected':''}>${t}</option>`).join('')}</select></div>`).join('');
+ const per=()=>{const x=C.cubo.filter(c=>['s','f','m','i','p'].every((k,i)=>pf[k]<0||c[i]===pf[k])),n=x.reduce((s,c)=>s+c[5],0),k=x.reduce((s,c)=>s+c[6],0);
+  $('#pr').innerHTML=n<50?`<p class="veredito">${n?`Só ${pl(n,'garoto tinha','garotos tinham')} esse perfil. É pouco para tirar uma conclusão.`:'Nenhum garoto tinha esse perfil.'}</p><p class="nota">Troque alguma escolha por "Tanto faz" para ter pelo menos 50 garotos.</p>`
+  :`<div class="dois" data-perfil="1"><div class="pts" role="img" aria-label="${cem(k,n)} de cada 100 chegaram longe">${Array.from({length:100},(_,i)=>`<i${i<cem(k,n)?' class="s"':''}></i>`).join('')}</div><div><p class="veredito" style="font-size:24px"><b>${cem(k,n)} de cada 100</b> chegaram longe.</p><p>Na conta exata, ${nf(k)} de ${nf(n)} garotos com esse perfil. Entre todos os garotos, são ${cem(C.k,C.n)} de cada 100.</p><div class="leg"><span><i style="background:var(--v2)"></i>Chegou longe</span><span><i style="background:var(--vazio)"></i>Não chegou no prazo</span></div>${n<200?'<p class="nota">São menos de 200 garotos: com poucos casos, esse número pode mudar bastante.</p>':''}</div></div>`};
+ SEL.forEach(([k])=>$('#s'+k).onchange=e=>{pf[k]=+e.target.value;per()});per()}
+
+/* ---------- clubes ---------- */
+const FA=['Primeira fase','Segunda fase','Terceira fase','Oitavas de final','Quartas de final','Semifinal','Final','Campeão'],ANOS=[2017,2018,2019,2020,2022,2023,2024,2025,2026];
+const K=D.clubes.map(c=>{const m=Math.max(...Object.values(c.c)),a=Object.keys(c.c).filter(y=>c.c[y]===m);return{...c,m,a,k:sa(c.n+' '+({'Atlético Mineiro':'galo atletico-mg','Athletico Paranaense':'atletico-pr athletico-pr','Red Bull Bragantino':'rb','Atlético Goianiense':'atletico-go','América Mineiro':'america-mg'}[c.n]||'')),t:FA[m]+' em '+a.join(', ').replace(/, (\d+)$/,' e $1')}});
+const porS=s=>K.find(c=>c.s===s);const ec={a:porS('cruzeiro'),b:null};
+let nc=0;
+function campo(el,rot,ini,dicaTxt,aoEscolher){const id='c'+(++nc);let atual=ini,sel=0,ach=[];
+ el.innerHTML=`<label for="${id}">${rot}</label><input id="${id}" role="combobox" aria-expanded="false" aria-controls="${id}l" autocomplete="off" spellcheck="false" placeholder="${dicaTxt}"><ul class="op" id="${id}l" role="listbox" hidden></ul>`;
+ const inp=$('input',el),ul=$('ul',el);inp.value=ini?ini.n:'';
+ const fecha=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.value=atual?atual.n:''};
+ const lista=()=>{const p=sa(inp.value).split(/\s+/).filter(Boolean),f=inp.dataset.m&&p.length;ach=f?K.filter(x=>p.every(w=>x.k.includes(w))):[...K].sort((x,y)=>y.l-x.l);
+  if(f)ach=ach.map(x=>[x,sa(x.n).startsWith(p.join(' '))?0:1]).sort((a,b)=>a[1]-b[1]||b[0].l-a[0].l).map(x=>x[0]);ach=ach.slice(0,60);sel=0;
+  ul.innerHTML=ach.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${!i}">${esc(x.n)}<span>${pl(Object.keys(x.c).length,'Copinha','Copinhas')}. Melhor: ${esc(x.t)}</span></li>`).join('')||'<li class="vazio">Nenhum clube com esse nome jogou a Copinha de 2017 a 2026.</li>';ul.hidden=false;ul.scrollTop=0;inp.setAttribute('aria-expanded','true')};
+ const pega=i=>{if(!ach[i])return;atual=ach[i];delete inp.dataset.m;fecha();inp.blur();aoEscolher(atual)};
+ inp.onfocus=()=>{delete inp.dataset.m;inp.select();lista()};inp.oninput=()=>{inp.dataset.m=1;lista()};inp.onblur=()=>setTimeout(fecha,120);
+ inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(ach.length-1,sel+(e.key==='ArrowDown'?1:-1)));$$('li',ul).forEach((l,i)=>l.setAttribute('aria-selected',i===sel));$$('li',ul)[sel]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();pega(sel)}else if(e.key==='Escape')inp.blur()};
+ ul.onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)pega(+l.dataset.i)}}
+function campanha(el,cs){const W=el.clientWidth||1000,pq=W<560,L=pq?96:140,H=pq?330:360,T=12,B=30,fs=pq?12:15,x=a=>L+(a-2016.5)*(W-L-6)/10,y=f=>H-B-14-f*(H-B-T-24)/7;let s='';
+ FA.forEach((f,i)=>{s+=`<line x1="${L}" x2="${W}" y1="${y(i)}" y2="${y(i)}" stroke="#e3e8ee"/><text x="${L-10}" y="${y(i)+fs*.35}" font-size="${fs}" text-anchor="end"${i===7?' font-weight="600"':''}>${pq?f.replace(' de final','').replace('Primeira','1ª').replace('Segunda','2ª').replace('Terceira','3ª'):f}</text>`});
+ for(let a=2017;a<=2026;a++)s+=`<text x="${x(a)}" y="${H-6}" font-size="${fs}" text-anchor="middle" style="fill:${a===2021?'#8a93a0':'#1b2430'}">${pq?"'"+String(a).slice(2):a}</text>`;
+ s+=`<text x="${x(2021)}" y="${y(0)-14}" font-size="${pq?11:13}" text-anchor="middle" style="fill:#5a6472" transform="rotate(-90 ${x(2021)} ${y(0)-14})" dx="${pq?46:56}" dy="4">Não houve Copinha</text>`;
+ cs.forEach((c,k)=>{const cor=k?'#e8710a':'#1f5fbf',dx=cs.length>1?(k?7:-7):0,an=ANOS.filter(a=>a in c.c);
+  for(let i=1;i<an.length;i++)if(ANOS.indexOf(an[i])-ANOS.indexOf(an[i-1])===1)s+=`<line x1="${x(an[i-1])+dx}" y1="${y(c.c[an[i-1]])}" x2="${x(an[i])+dx}" y2="${y(c.c[an[i]])}" stroke="${cor}" stroke-width="2" stroke-opacity=".45"/>`;
+  an.forEach(a=>{const X=x(a)+dx,Y=y(c.c[a]),d=`<b>${esc(c.n)}, ${a}</b><br>${FA[c.c[a]]}`;s+=`<g data-d="${esc(d)}"><circle cx="${X}" cy="${Y}" r="16" fill="transparent"/>${k?`<rect x="${X-6}" y="${Y-6}" width="12" height="12" transform="rotate(45 ${X} ${Y})" fill="${cor}" stroke="#fff" stroke-width="2"/>`:`<circle cx="${X}" cy="${Y}" r="7.5" fill="${cor}" stroke="#fff" stroke-width="2"/>`}</g>`})});
+ el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fase em que cada clube parou, por ano">${s}</svg>`}
+function clubes(el){el.innerHTML=`<h2>Procurar um clube</h2><p class="sub">Os ${K.length} clubes que jogaram a Copinha de 2017 a 2026. Escolha um, ou dois para comparar.</p>
+ <div class="filtros"><div class="campo" id="k1"></div><div class="campo" id="k2"></div></div><div class="chips" id="ex"></div><div id="kr"></div>
+ <div class="sec"><h2>De onde mais saíram garotos que chegaram longe</h2><p class="sub">Copinhas de 2017 a 2023. Toque em um clube para ver a campanha dele.</p><ol class="lista" id="kl"></ol><p class="nota">${DEF} O garoto conta para o clube da última Copinha que jogou.</p></div>`;
+ const EX=[['cruzeiro','atletico-mineiro'],['palmeiras','corinthians'],['flamengo','fluminense'],['gremio','internacional'],['ibrachina-fc']].map(p=>p.map(porS)).filter(p=>p.every(Boolean));
+ const des=()=>{const cs=[ec.a,ec.b].filter(Boolean);campo($('#k1'),'Clube',ec.a,'Digite o clube',c=>{ec.a=c;if(ec.b===c)ec.b=null;des()});campo($('#k2'),'Comparar com (opcional)',ec.b,'Digite outro clube',c=>{ec.b=c===ec.a?null:c;des()});
+  $('#ex').innerHTML='Exemplos: '+EX.map((p,i)=>`<button class="bt" data-i="${i}">${p.map(c=>esc(c.n)).join(' x ')}</button>`).join('')+(ec.b?'<button class="bt" id="lim">Ver só '+esc(ec.a.n)+'</button>':'');$$('#ex [data-i]').forEach(b=>b.onclick=()=>{const p=EX[+b.dataset.i];ec.a=p[0];ec.b=p[1]||null;des()});if($('#lim'))$('#lim').onclick=()=>{ec.b=null;des()};
+  const L=[['Copinhas disputadas (de 9)',c=>nf(Object.keys(c.c).length)],['Melhor campanha',c=>c.t],['Títulos',c=>nf(Object.values(c.c).filter(v=>v===7).length)],['Jogos',c=>nf(c.j)],['Vitórias',c=>nf(c.v)+' ('+nf(100*c.v/c.j)+'%)'],['Gols marcados por jogo',c=>nf(c.gp/c.j,1)],['Gols sofridos por jogo',c=>nf(c.gc/c.j,1)],['Garotos com a última Copinha de 2017 a 2023',c=>nf(c.g)],['Desses, quantos chegaram longe',c=>c.g?nf(c.l):'–'],['De cada 100, quantos chegaram longe',c=>c.g>=50?nf(cem(c.l,c.g)):'Poucos garotos']];
+  $('#kr').innerHTML=`<div class="quem">${cs.map((c,i)=>`<h2><i class="mk${i?' b':''}"></i>${esc(c.n)}</h2>`).join('')}</div><h3>Até onde foi em cada ano</h3><div id="kg"></div>
+   <div style="max-width:${cs.length>1?820:640}px;margin-top:22px"><table><thead><tr><th></th>${cs.map(c=>`<th>${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${L.map(([n,f])=>`<tr><th>${n}</th>${cs.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="nota">Jogo decidido nos pênaltis conta como empate. Os garotos de 2024 a 2026 ficam de fora da conta de quem chegou longe, porque ainda é cedo.</p></div>`;
+  campanha($('#kg'),cs);history.replaceState(null,'','#clube/'+cs.map(c=>c.s).join('/'))};
+ red=()=>campanha($('#kg'),[ec.a,ec.b].filter(Boolean));
+ const top=[...K].sort((x,y)=>y.l-x.l||x.g-y.g).slice(0,20),mx=top[0].l;$('#kl').innerHTML=top.map((c,i)=>`<li><button data-s="${c.s}"><span>${i+1}</span><span>${esc(c.n)}</span><span class="ba"><i style="width:${100*c.l/mx}%"></i><b>${c.l}</b><small>de ${nf(c.g)} garotos</small></span></button></li>`).join('');
+ $$('#kl button').forEach(b=>b.onclick=()=>{ec.a=porS(b.dataset.s);ec.b=null;des();scrollTo({top:0,behavior:'smooth'})});des()}
+
+/* ---------- seleção de base ---------- */
+const pontos=(n,k,q,lg)=>`<div class="pts" style="--q:${q};--lg:${lg}px" role="img" aria-label="${k} de ${n}">${Array.from({length:n},(_,i)=>`<i${i<k?' class="s"':''}></i>`).join('')}</div>`;
+function selecao(el){const S=D.selecao,bl=([n,k],t,q,lg)=>`<div><h3>${t}</h3><p class="veredito"><b>${k} de ${n}</b> (${nf(100*k/n)}%)</p>${pontos(n,k,q,lg)}</div>`,leg='<div class="leg"><span><i style="background:var(--v2)"></i>Está jogando na Série A ou em um país forte da Europa</span><span><i style="background:var(--vazio)"></i>Não está</span></div>';
+ el.innerHTML=`<h2>Jogar na seleção de base é um bom sinal</h2><p class="sub">Aqui entram só os garotos que passaram pelo sub-17 ou sub-20 do Cruzeiro desde 2018. Cada bolinha é um garoto.</p>
+ <h3>Quem saiu da base até 2023</h3>${leg}<div class="dois" style="margin-top:14px">${bl(S.saiu.sim,'Jogaram pela seleção de base',26,430)}${bl(S.saiu.nao,'Não jogaram',26,430)}</div>
+ <div class="sec"><h3>Quem estava na base de 2024 a 2026</h3><p class="sub">São garotos mais novos, e muitos ainda não têm idade para subir. Por enquanto, a diferença vai no mesmo sentido.</p>${leg}<div class="dois" style="margin-top:14px">${bl(S.ainda.sim,'Jogaram pela seleção de base',26,430)}${bl(S.ainda.nao,'Não jogaram',26,430)}</div></div>
+ <div class="sec"><h3>Cuidados ao ler</h3><p>Poucos garotos foram à seleção: ${S.saiu.sim[0]} em um grupo e ${S.ainda.sim[0]} no outro. A diferença dificilmente é só sorte, mas o tamanho dela pode mudar com mais casos.</p><p>A seleção chama quem já se destaca. Ela é um sinal, e não prova que ir à seleção faz o garoto chegar.</p>
+ <p class="nota">Esta conta é diferente da usada nas outras abas: vale quem fez 5 jogos ou mais na temporada mais recente, na Série A de 2026 ou em um país forte da Europa. Convocação sem entrar em campo não conta.</p></div>`;red=()=>{}}
+
+/* ---------- base do Cruzeiro ---------- */
+const DG=[['Só jogou na base','#d3dae3'],['Foi relacionado, mas não estreou','#9ccbb0'],['Estreou, mas não virou titular','#3d9a63'],['Virou titular','#0f5132']];
+function base(el){const B=D.base,g=(k,t,s)=>{const d=B[k].d,v=[d[0],d[1],d[2]+d[3],d[4]],est=v[2]+v[3];return`<div class="sec"><div class="dois"><div><h3>${t}</h3><p class="sub" style="margin-bottom:10px">${s}</p><p class="veredito"><b>${est} de ${B[k].n}</b> ${est===1?'estreou':'estrearam'} no profissional.</p><table><tbody>${DG.map(([n],i)=>`<tr><th>${n}</th><td>${v[i]}</td></tr>`).reverse().join('')}</tbody></table></div><div class="pts" style="--q:12;--lg:380px" role="img" aria-label="${est} de ${B[k].n} estrearam">${v.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<i style="background:${DG[i][1]}" data-d="${DG[i][0]}: ${x}"></i>`.repeat(x)).join('')}</div></div></div>`};
+ el.innerHTML=`<h2>Os garotos da base do Cruzeiro estão subindo?</h2><p class="veredito">Os que já estavam no clube subiram mais que os contratados para a base. Mas os grupos têm idade e tempo de casa diferentes.</p>
+ <p class="sub">Situação em dezembro de 2026. Os contratados chegaram desde abril de 2024. Cada bolinha é um garoto.</p><div class="leg">${[...DG].reverse().map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
+ ${g('casa','Já estavam no clube','Garotos com 10 jogos ou mais no sub-20. Estavam na porta do profissional.')}${g('sub20','Contratados para o sub-20',`Metade foi acompanhada por ${B.sub20.meses} meses ou mais desde a chegada.`)}${g('sub17','Contratados para o sub-17','Tinham de 15 a 17 anos ao chegar. Ainda faltam anos para a idade de subir.')}
+ <p class="nota" style="margin-top:24px">Virar titular aqui é começar 5 jogos ou mais no profissional do Cruzeiro. Quem estreou por outro clube não conta.</p><p style="margin-top:18px"><button class="bt" id="vc">Ver o Cruzeiro na Copinha</button></p>`;$('#vc').onclick=()=>{ec.a=porS('cruzeiro');ec.b=null;vai('clube')};red=()=>{}}
+
+const ABAS=[['chance','Quem chega longe',chance],['clube','Procurar um clube',clubes],['selecao','Seleção de base',selecao],['cruzeiro','Base do Cruzeiro',base]];
+let red=()=>{},tm;
+function vai(id){const a=ABAS.find(x=>x[0]===id)||ABAS[0];red=()=>{};$('nav').innerHTML=ABAS.map(x=>`<button role="tab" aria-selected="${x===a}" data-a="${x[0]}">${x[1]}</button>`).join('');$$('nav button').forEach(b=>b.onclick=()=>vai(b.dataset.a));$('nav [aria-selected=true]').scrollIntoView({block:'nearest',inline:'center'});
+ history.replaceState(null,'','#'+a[0]);const s=document.createElement('section');$('#m').replaceChildren(s);a[2](s);scrollTo(0,0)}
+function abre(){const[h,a,b]=location.hash.slice(1).split('/');if(h==='clube'&&porS(a)){ec.a=porS(a);ec.b=porS(b)||null}vai(h)}
+addEventListener('hashchange',abre);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(()=>red(),120)});abre();
+</script>
+</body>
+</html>
