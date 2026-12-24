@@ -12,7 +12,8 @@ import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import brier_score_loss, roc_auc_score
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -88,7 +89,8 @@ def medidas(y, p, nome):
     corte = np.quantile(p, 0.9)
     top = y[p >= corte]
     brier = round(brier_score_loss(y, p), 4) if p.min() >= 0 and p.max() <= 1 else np.nan   # variável sozinha não é chance
-    return {"modelo": nome, "AUC": round(roc_auc_score(y, p), 3), "Brier": brier,
+    return {"modelo": nome, "AUC": round(roc_auc_score(y, p), 3),
+            "AUPRC": round(average_precision_score(y, p), 3), "Brier": brier,
             "% chegou (todos)": round(100 * y.mean(), 1), "% chegou (10% mais indicados)": round(100 * top.mean(), 1),
             "vezes a média": round(top.mean() / y.mean(), 1)}
 
@@ -114,8 +116,8 @@ def comparar(d: pd.DataFrame, alvo: str = ALVO):
     return pd.DataFrame(linhas), pd.DataFrame(prev, index=te.index).assign(y=yte.values)
 
 
-def ganho_bootstrap(y, p_novo, p_antigo, n=1000, semente=0):
-    """Diferença de AUC (novo - antigo) com reamostragem dos jogadores do teste. Devolve média e intervalo de 95%."""
+def ganho_bootstrap(y, p_novo, p_antigo, n=1000, semente=0, medida=roc_auc_score):
+    """Diferença de AUC, ou de outra medida, (novo - antigo) com reamostragem dos jogadores do teste. Devolve média e intervalo de 95%."""
     rng = np.random.default_rng(semente)
     y, p_novo, p_antigo = map(np.asarray, (y, p_novo, p_antigo))
     difs = []
@@ -123,9 +125,104 @@ def ganho_bootstrap(y, p_novo, p_antigo, n=1000, semente=0):
         i = rng.integers(0, len(y), len(y))
         if y[i].min() == y[i].max():
             continue
-        difs.append(roc_auc_score(y[i], p_novo[i]) - roc_auc_score(y[i], p_antigo[i]))
+        difs.append(medida(y[i], p_novo[i]) - medida(y[i], p_antigo[i]))
     difs = np.array(difs)
     return round(difs.mean(), 3), round(np.quantile(difs, 0.025), 3), round(np.quantile(difs, 0.975), 3), round((difs > 0).mean(), 3)
+
+
+# ---- classes desbalanceadas: só ~5 de cada 100 garotos chegaram longe ----
+def _undersampling(Z, y, rng):
+    """Fica com todos que chegaram e sorteia o mesmo número dos que não chegaram."""
+    sim, nao = np.flatnonzero(y == 1), np.flatnonzero(y == 0)
+    i = np.r_[sim, rng.choice(nao, len(sim), replace=False)]
+    return Z[i], y[i]
+
+
+def _oversampling(Z, y, rng):
+    """Repete, por sorteio, quem chegou até empatar com quem não chegou."""
+    sim, nao = np.flatnonzero(y == 1), np.flatnonzero(y == 0)
+    i = np.r_[nao, sim, rng.choice(sim, len(nao) - len(sim))]
+    return Z[i], y[i]
+
+
+def _smote(Z, y, rng, vizinhos=5):
+    """Cria garotos "inventados" entre um que chegou e um dos 5 mais parecidos com ele que também chegaram."""
+    sim = Z[y == 1]
+    faltam = int((y == 0).sum() - len(sim))
+    viz = NearestNeighbors(n_neighbors=vizinhos + 1).fit(sim).kneighbors(sim, return_distance=False)[:, 1:]
+    i = rng.integers(0, len(sim), faltam)
+    j = viz[i, rng.integers(0, vizinhos, faltam)]
+    novos = sim[i] + rng.random((faltam, 1)) * (sim[j] - sim[i])
+    return np.vstack([Z, novos]), np.r_[y, np.ones(faltam, dtype=int)]
+
+
+BALANCEAR = {"undersampling": _undersampling, "oversampling": _oversampling, "SMOTE": _smote}
+ATUAL = "sem balancear (modelo atual)"
+
+
+def prever_balanceado(d: pd.DataFrame, sorteios=10, semente=0, alvo: str = ALVO):
+    """Treina a mesma logística sem balancear e com cada técnica. O balanceamento mexe só no TREINO; o teste fica como é.
+    Devolve {técnica: matriz sorteios x garotos do teste} e o desfecho do teste (técnicas sem sorteio têm 1 linha)."""
+    tr, te = separar(d)
+    regua = StandardScaler().fit(preparar(tr)[TODAS])
+    Z, Zte = regua.transform(preparar(tr)[TODAS]), regua.transform(preparar(te)[TODAS])
+    y, yte = tr[alvo].astype(int).to_numpy(), te[alvo].astype(int).to_numpy()
+
+    def chance(A, b, **k):
+        return LogisticRegression(max_iter=2000, C=1.0, **k).fit(A, b).predict_proba(Zte)[:, 1]
+
+    prev = {ATUAL: np.array([chance(Z, y)]), "class_weight='balanced'": np.array([chance(Z, y, class_weight="balanced")])}
+    for nome, tecnica in BALANCEAR.items():
+        rng = np.random.default_rng(semente)
+        prev[nome] = np.array([chance(*tecnica(Z, y, rng)) for _ in range(sorteios)])
+    return prev, yte
+
+
+def medir_balanceamento(prev: dict, y) -> pd.DataFrame:
+    """Acerto e chance informada de cada técnica (média dos sorteios)."""
+    linhas = []
+    for nome, P in prev.items():
+        tops = [p >= np.quantile(p, 0.9) for p in P]
+        auprc = [average_precision_score(y, p) for p in P]
+        linhas.append({"técnica": nome, "AUC": np.mean([roc_auc_score(y, p) for p in P]).round(3),
+                       "AUPRC": np.mean(auprc).round(3),
+                       "AUPRC: pior e melhor sorteio": f"{min(auprc):.3f} a {max(auprc):.3f}" if len(P) > 1 else "—",
+                       "Brier": np.mean([brier_score_loss(y, p) for p in P]).round(3),
+                       "10% mais indicados: chance que o modelo diz (%)": round(100 * np.mean([p[t].mean() for p, t in zip(P, tops)]), 1),
+                       "10% mais indicados: chegaram de verdade (%)": round(100 * np.mean([y[t].mean() for t in tops]), 1)})
+    return pd.DataFrame(linhas)
+
+
+def ganho_balanceamento(prev: dict, y, n=300, semente=0) -> pd.DataFrame:
+    """Diferença para o modelo atual, reamostrando os garotos do teste (intervalo de 95%)."""
+    rng = np.random.default_rng(semente)
+    idx = [rng.integers(0, len(y), len(y)) for _ in range(n)]
+    linhas = []
+    medidas_ = {"AUC": roc_auc_score, "AUPRC": average_precision_score}
+    base = {m: np.array([f(y[i], prev[ATUAL][0][i]) for i in idx]) for m, f in medidas_.items()}
+    for nome, P in prev.items():
+        if nome == ATUAL:
+            continue
+        linha = {"técnica": nome}
+        for m, f in medidas_.items():
+            dif = np.array([np.mean([f(y[i], p[i]) for p in P]) for i in idx]) - base[m]
+            linha |= {f"{m}: diferença": dif.mean().round(3),
+                      f"{m}: intervalo de 95%": f"{np.quantile(dif, 0.025):+.3f} a {np.quantile(dif, 0.975):+.3f}"}
+        linhas.append(linha)
+    return pd.DataFrame(linhas)
+
+
+def corte_de_50(prev: dict, y) -> pd.DataFrame:
+    """Se 'sim' fosse chance de 50% ou mais: quantos cada técnica marca, e o que o modelo ATUAL acerta marcando o mesmo número."""
+    atual, linhas = prev[ATUAL][0], []
+    ordem = np.argsort(-atual, kind="stable")
+    for nome, P in prev.items():
+        marcados = int(round(np.mean([(p >= 0.5).sum() for p in P])))
+        achados = np.mean([y[p >= 0.5].sum() for p in P])
+        linhas.append({"técnica": nome, "garotos marcados": marcados, "dos que chegaram, achou (recall, %)": round(100 * achados / y.sum(), 1),
+                       "dos marcados, chegaram (precisão, %)": round(100 * achados / marcados, 1),
+                       "recall do modelo atual com o mesmo nº de marcados (%)": round(100 * y[ordem[:marcados]].sum() / y.sum(), 1)})
+    return pd.DataFrame(linhas)
 
 
 def rotulos_sorteados(d: pd.DataFrame, n=200, semente=0, alvo: str = ALVO):

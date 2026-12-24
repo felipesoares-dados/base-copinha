@@ -35,15 +35,17 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 - **Validação no tempo:** treino nas Copinhas de 2017–2020 (6.095 garotos), teste em 2022–2023 (3.772 garotos, 4,3% chegaram longe).
 - **Um garoto = um número do ogol:** o ogol muda o apelido no link de jogo para jogo (o mesmo garoto aparecia com 2 ou 3 apelidos diferentes); a tabela junta tudo pelo número do jogador (corrigido em 21/12: eram 19.182 linhas para 17.310 garotos).
 
-| Modelo (teste 2022–2023) | AUC | Chegaram longe entre os 10% mais indicados |
-|---|---|---|
-| Modelo burro (todos com a mesma chance) | 0,500 | 4,3% |
-| Só a força recente do clube na Copinha | 0,765 | 19,0% |
-| Logística com os sinais do Passo 01 | 0,797 | 23,3% |
-| **Logística com os sinais novos** | **0,811** | **23,5% (5,5x a média)** |
-| Árvores com reforço, sinais novos | 0,800 | 23,3% |
+| Modelo (teste 2022–2023) | AUC | AUPRC | Chegaram longe entre os 10% mais indicados |
+|---|---|---|---|
+| Modelo burro (todos com a mesma chance) | 0,500 | 0,043 | 4,3% |
+| Só a força recente do clube na Copinha | 0,765 | 0,153 | 19,0% |
+| Logística com os sinais do Passo 01 | 0,797 | 0,331 | 23,3% |
+| **Logística com os sinais novos** | **0,811** | **0,306** | **23,5% (5,5x a média)** |
+| Árvores com reforço, sinais novos | 0,800 | 0,312 | 23,3% |
 
 - Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,014 de AUC** (intervalo de 95%: −0,002 a +0,031; ganham em 94% das reamostragens). No topo da lista os dois acertam quase igual.
+- **AUPRC** (só olha para quem chegou longe): o modelo faz 0,306, 7 vezes o sorteio. Por ela, os sinais do Passo 01 ficam um pouco à frente, mas a diferença cabe na sorte (intervalo de 95%: −0,077 a +0,027).
+- **Balancear as classes não ajudou:** com `class_weight`, oversampling e SMOTE o acerto fica igual, e com undersampling cai. Todos exageram a chance: dizem de 81% a 89% para os 10% mais indicados, quando chegam de 20% a 25%. O modelo ficou sem balancear.
 - **Não é sorte:** 200 modelos treinados com o desfecho embaralhado não passaram de 0,75.
 - **Calibração boa:** no grupo de maior nota o modelo previa 24,1% e chegaram 21,2% (um pouco otimista no topo).
 - **O clube pesa muito:** de 1% (clube que não jogou as 2 Copinhas anteriores) a 18% (clube que costuma ir longe). Por isso a pré-lista tem uma aba só com garotos **de fora da Série A**.

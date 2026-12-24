@@ -521,7 +521,7 @@ peso nos minutos do time e jogos profissionais antes da Copinha.
 | 5. Exploração | taxas por sinal |
 | 6. Variáveis | antigas x novas |
 | 7. Modelo x modelo burro | e x a melhor variável sozinha |
-| 8. Validação no tempo | treina em 2017-2020, testa em 2022-2023; sorte ou sinal? |
+| 8. Validação no tempo | treina em 2017-2020, testa em 2022-2023; sorte ou sinal? AUPRC e teste de balanceamento |
 | 9. Resultado | pesos, calibração e a pré-lista 2027 |
 | 10. Limites | |
 """),
@@ -648,6 +648,7 @@ pd.DataFrame({"sinal": [cm.NOMES[c] for c in cm.TODAS],
 Comparamos com o **modelo burro** (todo mundo com a mesma chance) e com a **melhor variável sozinha** (escolhida no treino).
 
 - **AUC:** de 0,5 (sorteio) a 1 (separa perfeito). **Brier:** erro da chance prevista (menor é melhor).
+- **AUPRC:** nota de 0 a 1 que só olha para quem chegou longe. O sorteio não faz 0,5, e sim a média do teste (0,043). Detalhes na seção 8b.
 - **10% mais indicados:** se o clube olhasse só os 10% com maior nota, quantos chegaram longe.
 """),
     py(r"""
@@ -690,6 +691,88 @@ cm.comparar(d, alvo="chegou_longe")[0]
 """),
     md("""
 Mesma ordem: logística com sinais novos (0,804) acima dos sinais do Passo 01 (0,795), da variável sozinha (0,747) e do burro.
+
+## 8b. Poucos casos positivos: a AUPRC e o balanceamento
+
+Só 5 de cada 100 garotos chegam longe: as classes são **desbalanceadas**. Isso pede dois cuidados.
+
+**1. A medida.** O AUC também dá pontos por acertar quem *não* chega, que é quase todo mundo. A **AUPRC** (área da curva precisão x recall) só olha para quem chegou:
+
+- **Recall:** de todos que chegaram longe, quantos o modelo achou.
+- **Precisão:** dos que o modelo indicou, quantos chegaram longe.
+"""),
+    py(r"""
+from sklearn.metrics import average_precision_score, precision_recall_curve
+
+nome_so = tab.modelo[1]                                              # a melhor variável sozinha
+fig, ax = plt.subplots(figsize=(7, 4.2))
+for nome, cor, rotulo in [("logística, sinais novos", AZUL, "modelo"), (nome_so, LARANJA, "só a força do clube")]:
+    precisao, recall, _ = precision_recall_curve(y, prev[nome])
+    vale = recall >= 0.05                                            # com menos de 5% achados são poucos garotos: a linha só treme
+    ax.plot(recall[vale], precisao[vale], color=cor, linewidth=2, label=f"{rotulo} (AUPRC {average_precision_score(y, prev[nome]):.3f})".replace("0.", "0,"))
+ax.axhline(y.mean(), color=CINZA, linestyle="--", linewidth=1.5, label=f"sorteio ({y.mean():.3f})".replace("0.", "0,"))
+ax.xaxis.set_major_formatter(PercentFormatter(1)); ax.yaxis.set_major_formatter(PercentFormatter(1)); ax.set_ylim(0, 1)
+ax.set_xlabel("recall: de todos que chegaram longe, quantos foram achados")
+ax.set_ylabel("precisão: dos indicados,\nquantos chegaram longe"); ax.legend(frameon=False)
+salvar_figura(fig, "copinha_ampliada_precisao_recall"); plt.show()
+
+media, baixo, alto, pct = cm.ganho_bootstrap(y, prev["logística, sinais novos"], prev["logística, sinais do Passo 01"], medida=average_precision_score)
+print(f"Sinais novos x sinais do Passo 01: AUPRC {media:+.3f} (95%: {baixo:+.3f} a {alto:+.3f})")
+"""),
+    md("""
+O modelo faz **0,306**, 7 vezes o sorteio (0,043) e o dobro da força do clube sozinha (0,153).
+
+**Um cuidado:** por essa medida, os sinais do Passo 01 ficam na frente dos sinais novos (0,331 x 0,306), ao contrário do AUC.
+A diferença cabe na sorte (o intervalo de 95% passa pelo zero), e com o desfecho "até hoje" a ordem se inverte (0,330 x 0,348).
+Reforça a leitura da seção 7: os sinais novos ajudam pouco, e o que o modelo sabe já estava quase todo no Passo 01.
+
+**2. O treino.** Uma ideia comum é **balancear**: fazer o treino ter o mesmo peso dos dois lados. Testamos quatro técnicas,
+sempre só no treino (o teste fica com a proporção real):
+
+- **class_weight='balanced':** cada garoto que chegou vale mais na conta.
+- **Undersampling:** joga fora, por sorteio, a maioria dos que não chegaram.
+- **Oversampling:** repete, por sorteio, os que chegaram.
+- **SMOTE:** cria garotos inventados, parecidos com os que chegaram.
+
+As três últimas dependem de sorteio: cada número é a média de 10 sorteios. Elas estão escritas em `copinha_modelo.py`, em poucas linhas,
+e foram conferidas com a biblioteca `imbalanced-learn`.
+"""),
+    py(r"""
+bal, y_bal = cm.prever_balanceado(d)
+medidas_bal = cm.medir_balanceamento(bal, y_bal)
+medidas_bal
+"""),
+    py(r"""
+cm.ganho_balanceamento(bal, y_bal)                                   # diferença para o modelo atual
+"""),
+    py(r"""
+diz, foi = medidas_bal.columns[-2:]
+fig, ax = plt.subplots(figsize=(8, 3.4))
+r = medidas_bal.iloc[::-1].reset_index(drop=True)
+ax.hlines(r.index, r[foi], r[diz], color="#dadce0", linewidth=3, zorder=1)
+ax.scatter(r[diz], r.index, color=LARANJA, marker="D", s=70, zorder=2, label="chance que o modelo diz")
+ax.scatter(r[foi], r.index, color=AZUL, s=80, zorder=2, label="chegaram de verdade")
+for i, l in r.iterrows():
+    ax.text(l[diz] + 2.5, i, f"{l[diz]:.0f}%", va="center", fontsize=9); ax.text(l[foi] - 2.5, i, f"{l[foi]:.0f}%", va="center", ha="right", fontsize=9)
+ax.set_yticks(r.index, r["técnica"]); ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(r) - 0.4); ax.xaxis.set_major_formatter(PercentFormatter(100))
+ax.set_xlabel("os 10% mais indicados de cada técnica, no teste (quanto mais perto os dois pontos, melhor)"); ax.grid(axis="y", visible=False)
+ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1), ncols=2)
+salvar_figura(fig, "copinha_ampliada_balanceamento"); plt.show()
+"""),
+    py(r"""
+cm.corte_de_50(bal, y_bal)
+"""),
+    md("""
+**Leitura: o modelo fica sem balancear.**
+
+- **O acerto não melhora.** Com class_weight, oversampling e SMOTE, a diferença de AUC e de AUPRC cabe na sorte. O undersampling piora na média e muda muito de um sorteio para outro
+  (AUPRC de 0,14 a 0,33): ele joga fora quase 90% do treino.
+- **A chance deixa de ser verdadeira.** Entre os 10% mais indicados chegam de 20% a 25%. O modelo atual diz 28%; os balanceados dizem de 81% a 89%.
+  Na pré-lista, a nota é lida como chance: ela precisa ser de verdade.
+- **O recall alto é só outro corte.** Com "sim" a partir de 50%, o class_weight acha 69% dos que chegaram, contra 15% do modelo atual, porque marca 640 garotos em vez de 47.
+  O modelo atual, marcando os mesmos 640, acha 68%. Para achar mais, basta olhar mais nomes da lista.
+
+**Quando balancear faria sentido:** se o modelo tivesse que responder só "sim" ou "não" e deixar passar um caso custasse caro, como num exame médico.
 
 ## 9. Resultado
 
