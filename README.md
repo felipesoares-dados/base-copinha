@@ -16,7 +16,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 
 ## Painel da Copinha
 
-**[Página do painel](painel/index.html)**, em linguagem simples e sem nome de garoto. Para usar, baixe o arquivo e abra no navegador.
+**[Painel interativo](https://felipesoares-dados.github.io/base-copinha/painel/)**, em linguagem simples e sem nome de garoto. Abre direto no navegador.
 
 | Aba | O que dá para fazer |
 |---|---|
