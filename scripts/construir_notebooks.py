@@ -560,6 +560,8 @@ cob.rename(columns={"placar_confere": "% jogos em que os gols lidos batem com o 
 - **Placar antes de cada gol** (perdendo, empatando, ganhando), montado pela ordem dos gols do jogo.
 - **Força recente do clube na Copinha:** média de (fase atingida + 1) nas **2 edições anteriores**, com 0 quando o clube não jogou.
   0 = não jogou nenhuma; 1 = caiu na 1ª fase; 7 = foi à final. Vem do título de todos os jogos, então não falta para ninguém.
+- **Fase atingida:** também vem do título de todos os jogos (corrigido em 23/12/2026). Antes vinha só dos jogos com escalação, e 19 campanhas
+  de 2017 e 2018 ficavam abaixo da fase real. A correção mudou a fase de 116 garotos de 2017 a 2023, e nenhuma nota da pré-lista mudou mais de 0,8 ponto.
 - **Desfecho:** temporadas da carreira a partir do ano da última Copinha. Jogos **antes** dela viram sinal (`jogos profissionais antes`).
 """),
     py(r"""
@@ -570,8 +572,8 @@ des[["em_3_temporadas", "ate_hoje"]] = (100 * des[["em_3_temporadas", "ate_hoje"
 des.rename(columns={"em_3_temporadas": "% chegou longe em 3 temporadas", "ate_hoje": "% chegou longe até hoje"})
 """),
     md("""
-**Por que o alvo é "em 3 temporadas":** "até hoje" cai de 15% (2017) para 0,4% (2026) só porque os mais novos tiveram menos tempo.
-Com a janela fixa de 3 temporadas, 2017 a 2023 ficam comparáveis (6,3% a 4,4%). 2025 e 2026 ainda não completaram as 3 temporadas:
+**Por que o alvo é "em 3 temporadas":** "até hoje" cai de 14% (2017) para 0,4% (2026) só porque os mais novos tiveram menos tempo.
+Com a janela fixa de 3 temporadas, 2017 a 2023 ficam comparáveis (6,6% a 4,3%). 2025 e 2026 ainda não completaram as 3 temporadas:
 não entram no treino nem no teste, só recebem nota. 2024 fecha a janela só quando a temporada europeia 2026/27 acabar.
 
 ## 3. Nulos
@@ -627,7 +629,7 @@ fig.tight_layout(); salvar_figura(fig, "copinha_ampliada_taxas"); plt.show()
 print(mod.groupby("setor")[cm.ALVO].mean().mul(100).round(1).rename("% por setor").to_string())
 """),
     md("""
-- **O clube pesa muito:** de 1,4% (clube que não jogou as 2 Copinhas anteriores) a 16,8% (clube que costuma ir longe).
+- **O clube pesa muito:** de 1,3% (clube que não jogou as 2 Copinhas anteriores) a 17,6% (clube que costuma ir longe).
 - **Fase atingida e Série A** contam a mesma história: garoto de time grande que vai longe na Copinha tem mais vitrine e mais caminho.
 - **Goleiro** chega bem menos em 3 temporadas (um titular por time, e goleiro amadurece mais tarde).
 
@@ -674,9 +676,9 @@ print(f"maior AUC com desfecho embaralhado: {sorteio.max():.3f}")
 **Leitura:**
 
 - O modelo com sinais novos chega a **AUC 0,811** no teste, contra 0,765 da melhor variável sozinha e 0,500 do modelo burro.
-- Entre os **10% mais indicados, 23,3% chegaram longe**: 5,4 vezes a média (4,3%).
-- **Os sinais novos ajudam pouco:** +0,014 de AUC e ganham em 95% das reamostragens, mas o intervalo de 95% encosta no zero (−0,002 a +0,031).
-  Entre os 10% mais indicados, os dois conjuntos acertam quase igual (23,3% x 23,5%): o ganho está no meio da lista, não no topo.
+- Entre os **10% mais indicados, 23,5% chegaram longe**: 5,5 vezes a média (4,3%).
+- **Os sinais novos ajudam pouco:** +0,014 de AUC e ganham em 94% das reamostragens, mas o intervalo de 95% encosta no zero (−0,002 a +0,031).
+  Entre os 10% mais indicados, os dois conjuntos acertam quase igual (23,5% x 23,3%): o ganho está no meio da lista, não no topo.
 - **As árvores com reforço não ganham da logística.** Fica a logística: mais simples, explicável, e os pesos se leem direto.
 - **Não é sorte:** com o desfecho embaralhado, nenhum dos 200 modelos passou de 0,75 (o modelo de verdade fica em 0,81).
   (A nuvem cinza é larga porque um peso sorteado ainda "acerta" ou "erra" na direção dos sinais fortes.)

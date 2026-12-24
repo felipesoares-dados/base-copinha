@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from copinha_tabela_ampliada import COP, FASES, PASTA, T, TITULO, fases_por_time  # noqa: E402
+from copinha_tabela_ampliada import COP, FASES, PASTA, T, TITULO  # noqa: E402
 
 ALVO = "chegou_longe_3t"
 MESMO = {"Atlético Paranaense": "Athletico Paranaense", "Bragantino": "Red Bull Bragantino"}      # mudaram de nome
@@ -35,9 +35,6 @@ def faixa(s, cortes, nomes):
 
 def chance():
     d = pd.read_parquet(T / "copinha_ampliada_jogadores.parquet")
-    # fase pelos TÍTULOS dos jogos: na tabela, 19 campanhas de 2017-2018 ficam uma fase ou mais abaixo, porque falta a escalação de um jogo no ogol
-    q = pd.read_parquet(T / "copinha_ampliada_participacoes.parquet").join(fases_por_time().rename("fase_titulo"), on=["time", "ano"])
-    d["fase_maxima"] = d.link.map(q.groupby("link").fase_titulo.max()).astype(int)
     d = d[d.tem_perfil & d.ultima_copinha.between(2017, 2023)].copy()
     d[ALVO] = d[ALVO].astype(int)
     inf = float("inf")

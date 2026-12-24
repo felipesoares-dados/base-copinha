@@ -136,7 +136,8 @@ def setor_fino(pos):
 def participacoes(j, serie_a):
     """Uma linha por jogador e edição."""
     jogos_time = j.groupby(["time", "ano"]).jogo.nunique().rename("jogos_do_time")
-    fase_time = j.groupby(["time", "ano"]).fase_n.max().rename("fase_maxima")
+    # fase pelos TÍTULOS (23/12/2026): antes vinha só dos jogos com escalação, e 19 campanhas de 2017-2018 ficavam uma fase ou mais abaixo
+    fase_time = fases_por_time().astype(int).rename("fase_maxima")
     k = j.assign(mata=j.fase_n >= 1)
     g = k.groupby(["link", "ano"])
     p = pd.DataFrame({

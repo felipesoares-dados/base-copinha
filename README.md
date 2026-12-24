@@ -26,7 +26,7 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 | Base do Cruzeiro | Comparar quem já estava no clube com os contratados para a base |
 
 - **Só totais:** o painel não cita nenhum garoto pelo nome.
-- **Correção de fase:** em 19 campanhas de 2017 e 2018 falta a escalação de um jogo no ogol, e a tabela do Passo 04 registra uma fase menor que a real (116 dos 9.867 garotos). O painel usa a fase certa, tirada dos títulos dos jogos. O Passo 04 e o modelo ainda usam o valor antigo; nas taxas por fase, a diferença é de décimos.
+- **Correção de fase (23/12/2026):** em 19 campanhas de 2017 e 2018 falta a escalação de um jogo no ogol, e o estudo registrava uma fase menor que a real (116 dos 9.867 garotos). Agora a fase vem dos títulos dos jogos, no painel, no Passo 04 e no modelo. O resultado quase não mudou: nenhuma nota da pré-lista variou mais de 0,8 ponto.
 
 ## Resultado principal: o modelo ampliado e a pré-lista 2027
 
@@ -39,11 +39,11 @@ Projeto de ciência de dados sobre **como identificar cedo os garotos da base qu
 |---|---|---|
 | Modelo burro (todos com a mesma chance) | 0,500 | 4,3% |
 | Só a força recente do clube na Copinha | 0,765 | 19,0% |
-| Logística com os sinais do Passo 01 | 0,797 | 23,5% |
-| **Logística com os sinais novos** | **0,811** | **23,3% (5,4x a média)** |
-| Árvores com reforço, sinais novos | 0,799 | 23,3% |
+| Logística com os sinais do Passo 01 | 0,797 | 23,3% |
+| **Logística com os sinais novos** | **0,811** | **23,5% (5,5x a média)** |
+| Árvores com reforço, sinais novos | 0,800 | 23,3% |
 
-- Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,014 de AUC** (intervalo de 95%: −0,002 a +0,031; ganham em 95% das reamostragens). No topo da lista os dois acertam quase igual.
+- Os sinais novos (força do clube, % dos minutos do time, assistências, jogos profissionais antes) somam **+0,014 de AUC** (intervalo de 95%: −0,002 a +0,031; ganham em 94% das reamostragens). No topo da lista os dois acertam quase igual.
 - **Não é sorte:** 200 modelos treinados com o desfecho embaralhado não passaram de 0,75.
 - **Calibração boa:** no grupo de maior nota o modelo previa 24,1% e chegaram 21,2% (um pouco otimista no topo).
 - **O clube pesa muito:** de 1% (clube que não jogou as 2 Copinhas anteriores) a 18% (clube que costuma ir longe). Por isso a pré-lista tem uma aba só com garotos **de fora da Série A**.
